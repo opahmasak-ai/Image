@@ -74,7 +74,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('https://source.unsplash.com/random/1920x1080/?robot,alien,futuristic') no-repeat center/cover; /* Robot alien image */
+            /* Robot alien image - gunakan raw GitHub image */
+            background: url('https://raw.githubusercontent.com/opahmasak-ai/opahmasak-ai/utama/grok_image_6bgy6n.jpg') no-repeat center/cover;
             opacity: 0.3;
             z-index: -1;
             animation: wind 4s infinite ease-in-out; /* Wind effect on background */
@@ -211,7 +212,8 @@
             display: block;
             margin: 0 auto 30px;
             box-shadow: 0 0 15px #ffd700;
-            background: url('https://source.unsplash.com/random/250x250/?portrait,futuristic') no-repeat center/cover;
+            /* gunakan raw GitHub image untuk profile */
+            background: url('https://raw.githubusercontent.com/opahmasak-ai/opahmasak-ai/utama/grok_image_1ou3w.jpg') no-repeat center/cover;
             transition: transform 0.5s, box-shadow 0.5s;
             animation: fadeIn 2s ease-in-out;
         }
@@ -229,7 +231,8 @@
         .welcome-img {
             width: 300px;
             height: 200px;
-            background: url('https://source.unsplash.com/random/300x200/?welcome,technology') no-repeat center/cover;
+            /* gunakan salah satu raw GitHub image untuk greeting */
+            background: url('https://raw.githubusercontent.com/opahmasak-ai/opahmasak-ai/utama/grok_image_6bgy6n.jpg') no-repeat center/cover;
             margin: 20px auto;
             border-radius: 15px;
             box-shadow: 0 0 15px #ffd700;
@@ -467,9 +470,9 @@
         <h1>Zainal Faiz</h1>
         <p>Hi everybody, Welcome to My Portfolio </p>
         <p> Let me introduce myself </p>
-        <div class="welcome-img"></div> <!-- Greeting image -->
+        <div class="welcome-img" aria-hidden="true"></div> <!-- Greeting image -->
         <div class="audio-player">
-            <audio controls autoplay>
+            <audio controls>
                 <source src="https://k.top4top.io/m_3524wn1qb0.mp3" type="audio/mpeg">
                 Browser does not support HTML5 audio.
             </audio>
@@ -479,7 +482,7 @@
     <!-- About Me Section -->
     <section id="about" class="description">
         <h2>About Me</h2>
-        <div class="profile-img"></div>
+        <div class="profile-img" aria-hidden="true"></div>
         <p>My name is Zainal Faiz, and I have professional experience working in the culinary field as a crew member and cook. I am passionate about food, management, design, and trading, while continuously developing myself to learn new skills. I am disciplined, adaptable, and eager to grow through every opportunity. My goal is to keep improving, contribute positively to any team, and explore new challenges in both culinary and other industries.</p>
     </section>
 
@@ -523,17 +526,17 @@
             </thead>
             <tbody>
                 <tr>
-                    <td><img src="https://i.ibb.co/wnHb19M/grok-image-6bgy6n.jpg" alt="Culinary Photo" class="table-img"></td>
+                    <td><img src="https://raw.githubusercontent.com/opahmasak-ai/opahmasak-ai/utama/grok_image_6bgy6n.jpg" alt="Culinary Photo" class="table-img"></td>
                     <td>Culinary Art</td>
                     <td>A futuristic take on culinary presentation.</td>
                 </tr>
                 <tr>
-                    <td><img src="https://i.ibb.co/VWYWCJT0/grok-image-xgvo0en.jpg" alt="Management Photo" class="table-img"></td>
+                    <td><img src="https://raw.githubusercontent.com/opahmasak-ai/opahmasak-ai/utama/grok_image_xgvo0en.jpg" alt="Management Photo" class="table-img"></td>
                     <td>Tech Management</td>
                     <td>Streamlining operations with technology.</td>
                 </tr>
                 <tr>
-                    <td><img src="https://i.ibb.co/kVbtZCH0/1-0-YRc-TPAt-K4-U-0-Qko-BKJ7-RA.jpg" alt="Self-Development Photo" class="table-img"></td>
+                    <td><img src="https://raw.githubusercontent.com/opahmasak-ai/opahmasak-ai/utama/grok_image_1ou3w.jpg" alt="Self-Development Photo" class="table-img"></td>
                     <td>Self Development</td>
                     <td>Embracing growth with an alien mindset.</td>
                 </tr>
@@ -588,16 +591,12 @@
 
         // Autoplay Audio with browser policy handling
         const mainAudio = document.querySelector('.audio-player audio');
-        mainAudio.volume = 0.5; // Default volume 50%
-        mainAudio.play().catch(error => {
-            console.log("Autoplay blocked or error: ", error);
-            alert("Click the play button to start the music due to browser policy or link issue. Check console (F12) for details.");
-        });
-
-        // Manual fallback if audio fails to load
-        mainAudio.addEventListener('error', () => {
-            alert("Failed to load main audio. Using fallback. Check console (F12) for details.");
-        });
+        if (mainAudio) {
+            mainAudio.volume = 0.5; // Default volume 50%
+            mainAudio.play().catch(error => {
+                console.log("Autoplay blocked or user interaction required.");
+            });
+        }
     </script>
 
 </body>
