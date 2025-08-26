@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zainal Faiz Portfolio - God Level Technology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Styling for god level design: combination of robot alien, Greek god, futuristic */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* Black as base */
+            color: #fff; /* White for text */
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* General effects for text: glow on hover and click */
+        h1, h2, p, li, a {
+            transition: text-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        h1:hover, h2:hover, p:hover, li:hover, a:hover {
+            text-shadow: 0 0 10px #007bff, 0 0 20px #6a1b9a; /* Blue-purple glow effect */
+            transform: translateY(-2px); /* Slight upward movement */
+        }
+
+        h1:active, h2:active, p:active, li:active, a:active {
+            text-shadow: 0 0 15px #ffd700; /* Golden glow on click */
+            transform: scale(1.05); /* Zoom movement on click */
+        }
+
+        /* Lightning and wind animations */
+        @keyframes lightning {
+            0% { opacity: 0.1; }
+            10% { opacity: 0.8; text-shadow: 0 0 20px #ffd700; }
+            20% { opacity: 0.1; }
+            30% { opacity: 0.8; text-shadow: 0 0 20px #ffd700; }
+            40% { opacity: 0; }
+        }
+
+        @keyframes wind {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Header with parallax effect, technology gradient background, and welcome animation */
+        header {
+            background: linear-gradient(to bottom, #001f3f, #007bff, #6a1b9a); /* Dark blue, tech blue, tech purple */
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow 0.5s; /* Glow effect on section */
+        }
+
+        header:hover {
+            box-shadow: 0 0 30px #ffd700; /* Golden glow on hover */
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://source.unsplash.com/random/1920x1080/?robot,alien,futuristic') no-repeat center/cover; /* Robot alien image */
+            opacity: 0.3;
+            z-index: -1;
+            animation: wind 4s infinite ease-in-out; /* Wind effect on background */
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, #000, transparent);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em;
+            color: #ffd700; /* Tech gold */
+            text-shadow: 0 0 10px #007bff, 0 0 20px #6a1b9a;
+            animation: lightning 3s infinite ease-in-out; /* Lightning effect */
+        }
+
+        header p {
+            font-size: 1.8em;
+            color: #fff;
+            text-shadow: 0 0 5px #ffd700;
+            animation: fadeIn 2s ease-in-out, wind 3s infinite ease-in-out; /* Fade in + wind */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Futuristic navigation with hover effects, and horizontal scroll on mobile */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+            z-index: 10;
+            box-shadow: 0 0 15px #007bff;
+            overflow-x: hidden;
+            transition: box-shadow 0.3s;
+        }
+
+        nav:hover {
+            box-shadow: 0 0 25px #6a1b9a;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        nav ul::-webkit-scrollbar {
+            display: none;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+            flex: 0 0 auto;
+        }
+
+        nav ul li a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+            transition: color 0.3s, transform 0.3s;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        nav ul li a:hover {
+            color: #007bff;
+            transform: scale(1.1);
+            text-shadow: 0 0 5px #6a1b9a;
+        }
+
+        /* Sections with gradient background, animations, and glow/movement effects */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            transition: transform 0.5s, box-shadow 0.5s;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px #007bff;
+        }
+
+        section h2 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 3em;
+            color: #ffd700;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px #007bff;
+            animation: lightning 3s infinite ease-in-out, wind 4s infinite ease-in-out;
+        }
+
+        .home, .description, .experience, .skills, .gallery, .contact {
+            background: linear-gradient(to right, #001f3f, #000);
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 0 20px #6a1b9a;
+            margin-bottom: 60px;
+            transition: box-shadow 0.3s, transform 0.3s;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .home:hover, .description:hover, .experience:hover, .skills:hover, .gallery:hover, .contact:hover {
+            box-shadow: 0 0 30px #ffd700;
+            transform: scale(1.02);
+        }
+
+        /* Profile image with enhanced alien hover effect */
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 30px;
+            box-shadow: 0 0 15px #ffd700;
+            background: url('https://source.unsplash.com/random/250x250/?portrait,futuristic') no-repeat center/cover;
+            transition: transform 0.5s, box-shadow 0.5s;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .profile-img:hover {
+            transform: rotate(5deg) scale(1.1);
+            box-shadow: 0 0 30px #007bff, 0 0 50px #6a1b9a;
+        }
+
+        .profile-img:active {
+            transform: rotate(-5deg) scale(1.2);
+        }
+
+        /* Welcome Image */
+        .welcome-img {
+            width: 300px;
+            height: 200px;
+            background: url('https://source.unsplash.com/random/300x200/?welcome,technology') no-repeat center/cover;
+            margin: 20px auto;
+            border-radius: 15px;
+            box-shadow: 0 0 15px #ffd700;
+            transition: transform 0.5s, box-shadow 0.5s;
+            animation: wind 3s infinite ease-in-out, fadeIn 2s ease-in-out;
+        }
+
+        .welcome-img:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 0 30px #007bff;
+        }
+
+        /* Skills with enhanced card flip effect */
+        .skills ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .skills ul li {
+            background: #007bff;
+            color: #fff;
+            padding: 15px 30px;
+            margin: 15px;
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            transition: transform 0.6s, box-shadow 0.6s;
+            transform-style: preserve-3d;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .skills ul li:hover {
+            transform: rotateY(180deg) scale(1.1);
+            background: #6a1b9a;
+            box-shadow: 0 0 20px #ffd700;
+        }
+
+        .skills ul li:active {
+            transform: rotateY(360deg);
+        }
+
+        /* Gallery Section with table for photos */
+        .gallery-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: linear-gradient(to right, #001f3f, #000);
+            box-shadow: 0 0 20px #6a1b9a;
+            border-radius: 10px;
+            overflow: hidden;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .gallery-table th, .gallery-table td {
+            padding: 15px;
+            text-align: center;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            border-bottom: 1px solid #6a1b9a;
+            transition: text-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .gallery-table th {
+            background: #007bff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            text-shadow: 0 0 5px #ffd700;
+        }
+
+        .gallery-table tr:hover {
+            background: rgba(106, 27, 154, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px #ffd700;
+        }
+
+        .gallery-table .table-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ffd700;
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+
+        .gallery-table .table-img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #007bff;
+        }
+
+        .gallery-table .table-img:active {
+            transform: scale(1.15);
+        }
+
+        /* Responsive Gallery Table */
+        @media (max-width: 768px) {
+            .gallery-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .gallery-table th, .gallery-table td {
+                font-size: 0.9em;
+                padding: 10px;
+            }
+
+            .gallery-table .table-img {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        /* Contact form with tech style, effects on typing/focus */
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact input, .contact textarea {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: #001f3f;
+            color: #fff;
+            font-size: 1em;
+            box-shadow: 0 0 10px #007bff;
+            transition: box-shadow 0.3s, transform 0.3s;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .contact input:focus, .contact textarea:focus {
+            box-shadow: 0 0 20px #ffd700;
+            transform: scale(1.02);
+        }
+
+        .contact button {
+            padding: 15px;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .contact button:hover {
+            background: #6a1b9a;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px #007bff;
+        }
+
+        .contact button:active {
+            transform: scale(0.95);
+        }
+
+        /* Audio Player Styling */
+        .audio-player {
+            margin: 20px auto;
+            text-align: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .audio-player audio {
+            width: 300px;
+            background: #001f3f;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #007bff;
+            transition: box-shadow 0.3s;
+        }
+
+        .audio-player audio:hover {
+            box-shadow: 0 0 20px #ffd700;
+        }
+
+        /* Footer with Greek god element (symbol) */
+        footer {
+            background: #000;
+            color: #ffd700;
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 -10px 20px #001f3f;
+            transition: box-shadow 0.3s, transform 0.3s;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        footer:hover {
+            box-shadow: 0 -10px 30px #6a1b9a;
+            transform: translateY(-5px);
+        }
+
+        footer::before {
+            content: '⚡';
+            font-size: 2em;
+            display: block;
+            margin-bottom: 10px;
+            animation: lightning 3s infinite ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5em; }
+            section { padding: 50px 10px; }
+            .skills ul li { margin: 10px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            nav ul { justify-content: flex-start; }
+            .welcome-img { width: 200px; height: 150px; }
+            .audio-player audio { width: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Page Section with greeting and audio -->
+    <header id="home" class="home">
+        <h1>Zainal Faiz</h1>
+        <p>Hi everybody, Welcome to My Portfolio </p>
+        <p> Let me introduce myself </p>
+        <div class="welcome-img"></div> <!-- Greeting image -->
+        <div class="audio-player">
+            <audio controls autoplay>
+                <source src="https://k.top4top.io/m_3524wn1qb0.mp3" type="audio/mpeg">
+                Browser does not support HTML5 audio.
+            </audio>
+        </div>
+    </header>
+
+    <!-- About Me Section -->
+    <section id="about" class="description">
+        <h2>About Me</h2>
+        <div class="profile-img"></div>
+        <p>My name is Zainal Faiz, and I have professional experience working in the culinary field as a crew member and cook. I am passionate about food, management, design, and trading, while continuously developing myself to learn new skills. I am disciplined, adaptable, and eager to grow through every opportunity. My goal is to keep improving, contribute positively to any team, and explore new challenges in both culinary and other industries.</p>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <h2>Experience</h2>
+        <p>I have experience working as a crew member and cook in several culinary businesses, where I developed strong discipline, prioritized quality, and quickly adapted to different work environments.</p>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2>Skills</h2>
+        <h3>Hard Skills</h3>
+        <ul>
+            <li>Culinary arts (food preparation, kitchen operations)</li>
+            <li>Food service management</li>
+            <li>Basic web/technology skills (computers, MS Office)</li>
+            <li>Design basics (graphic/layout)</li>
+            <li>Trading fundamentals (basic strategies & risk management)</li>
+        </ul>
+        <h3>Soft Skills</h3>
+        <ul>
+            <li>Discipline & time management</li>
+            <li>Teamwork & communication</li>
+            <li>Fast adaptability / quick learner</li>
+            <li>Problem solving / initiative</li>
+            <li>Customer service</li>
+        </ul>
+    </section>
+
+    <!-- Gallery Section with table -->
+    <section id="gallery" class="gallery">
+        <h2>Photo Gallery</h2>
+        <table class="gallery-table">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="https://i.ibb.co/wnHb19M/grok-image-6bgy6n.jpg" alt="Culinary Photo" class="table-img"></td>
+                    <td>Culinary Art</td>
+                    <td>A futuristic take on culinary presentation.</td>
+                </tr>
+                <tr>
+                    <td><img src="https://i.ibb.co/VWYWCJT0/grok-image-xgvo0en.jpg" alt="Management Photo" class="table-img"></td>
+                    <td>Tech Management</td>
+                    <td>Streamlining operations with technology.</td>
+                </tr>
+                <tr>
+                    <td><img src="https://i.ibb.co/kVbtZCH0/1-0-YRc-TPAt-K4-U-0-Qko-BKJ7-RA.jpg" alt="Self-Development Photo" class="table-img"></td>
+                    <td>Self Development</td>
+                    <td>Embracing growth with an alien mindset.</td>
+                </tr>
+                <tr>
+                    <td><img src="https://i.ibb.co/zWk8gtkz/grok-image-xm2ek4y.jpg" alt="Trading Photo" class="table-img"></td>
+                    <td>Trading</td>
+                    <td>Mastering trading with robotic precision.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <form action="#" method="post">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p>Contact me via email: <a href="mailto:zainalfaiz@example.com" style="color: #ffd700;">zainalfaiz@example.com</a></p>
+        <p>Or LinkedIn: <a href="https://linkedin.com/in/zainalfaiz" target="_blank" style="color: #ffd700;">Zainal Faiz</a></p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Zainal Faiz. God Level Design Tangsan - Combination of Robot Alien & Greek God.</p>
+    </footer>
+
+    <!-- JavaScript for smooth scrolling and additional effects -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple parallax effect on header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.style.backgroundPositionY = `${window.scrollY * 0.5}px`;
+        });
+
+        // Transition animations for all elements on load
+        document.querySelectorAll('section, .profile-img, .gallery-item, .welcome-img, .audio-player').forEach(element => {
+            element.style.animation = 'fadeIn 1.5s ease-in-out';
+        });
+
+        // Autoplay Audio with browser policy handling
+        const mainAudio = document.querySelector('.audio-player audio');
+        mainAudio.volume = 0.5; // Default volume 50%
+        mainAudio.play().catch(error => {
+            console.log("Autoplay blocked or error: ", error);
+            alert("Click the play button to start the music due to browser policy or link issue. Check console (F12) for details.");
+        });
+
+        // Manual fallback if audio fails to load
+        mainAudio.addEventListener('error', () => {
+            alert("Failed to load main audio. Using fallback. Check console (F12) for details.");
+        });
+    </script>
+
+</body>
+</html>
